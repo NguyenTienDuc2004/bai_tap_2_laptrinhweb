@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tìm kiếm Sinh viên</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      display: none; /* Ẩn ban đầu */
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .not-found {
+      text-align: center;
+      color: red;
+      font-style: italic;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tìm kiếm Sinh viên</h1>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Nhập mã hoặc tên sinh viên...">
+    <button onclick="filterStudents()">Tìm kiếm</button>
+  </div>
+
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>Mã SV</th>
+        <th>Họ tên</th>
+        <th>Lớp</th>
+      </tr>
+    </thead>
+    <tbody id="studentBody">
+      <!-- Dữ liệu sẽ được tạo bằng JS -->
+    </tbody>
+  </table>
+
+  <p id="noResult" class="not-found">Không tìm thấy sinh viên nào.</p>
+
+  <script>
+    const students = [
+      { id: "SV001", name: "Nguyễn Tiến Đức", class: "CNTT1" },
+      { id: "SV002", name: "Trần Thị Mai", class: "CNTT2" },
+      { id: "SV003", name: "Lê Văn Hùng", class: "CNTT1" },
+      { id: "SV004", name: "Phạm Thu Trang", class: "CNTT3" },
+      { id: "SV005", name: "Đặng Văn Long", class: "CNTT2" },
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const studentBody = document.getElementById("studentBody");
+    const studentTable = document.getElementById("studentTable");
+    const noResult = document.getElementById("noResult");
+
+    function renderStudents(list) {
+      studentBody.innerHTML = "";
+      if (list.length === 0) {
+        studentTable.style.display = "none";
+        noResult.style.display = "block";
+        return;
+      }
+
+      noResult.style.display = "none";
+      studentTable.style.display = "table";
+
+      list.forEach(student => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+          <td>${student.class}</td>
+        `;
+        studentBody.appendChild(row);
+      });
+    }
+
+    function filterStudents() {
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      if (keyword === "") {
+        studentTable.style.display = "none";
+        noResult.style.display = "none";
+        return;
+      }
+
+      const filtered = students.filter(student =>
+        student.id.toLowerCase() === keyword || // tìm chính xác mã SV
+        student.name.toLowerCase().includes(keyword) // tìm gần đúng theo tên
+      );
+
+      renderStudents(filtered);
+    }
+  </script>
+
+</body>
+</html>
